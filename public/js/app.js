@@ -15,7 +15,8 @@ const state = {
   testeIndex: 0,
   testes: [],
   historico: [],
-  battleFinished: false
+  battleFinished: false,
+  bossResultado: 'NÃO ENCONTRADO'
 };
 
 const elements = {
@@ -105,6 +106,7 @@ function resetGameState() {
   state.testes = [];
   state.historico = [];
   state.battleFinished = false;
+  state.bossResultado = 'NÃO ENCONTRADO';
   elements.jornadaPanel.classList.add('hidden');
   elements.battleLog.innerHTML = '';
 }
@@ -281,6 +283,7 @@ async function iniciarJornada(personagem) {
   state.bossAtivo = false;
   state.testes = testesPorCaminho[personagemDetalhado.caminho] || testesPorCaminho['Impulso Sombrio'];
   state.historico = [];
+  state.bossResultado = 'NÃO ENCONTRADO';
   elements.jornadaPanel.classList.remove('hidden');
   elements.journeyTitle.textContent = personagemDetalhado.nome;
   elements.personagemEscolhido.textContent = `${personagemDetalhado.nome} • ${personagemDetalhado.classe}`;
@@ -480,6 +483,7 @@ function executarAtaqueBoss() {
   if (state.bossHp <= 0) {
     state.etapa = 'resultado';
     state.bossAtivo = false;
+    state.bossResultado = 'DERROTADO';
     logMessage('BOSS DERROTADO', 'success');
     logMessage('Você sobreviveu à jornada.', 'success');
     mostrarResultadoFinal();
@@ -495,6 +499,7 @@ function executarAtaqueBoss() {
   if (state.playerHp <= 0) {
     state.etapa = 'resultado';
     state.bossAtivo = false;
+    state.bossResultado = 'JORNADA PERDIDA';
     logMessage('JORNADA PERDIDA', 'danger');
     mostrarResultadoFinal();
     return;
@@ -502,10 +507,12 @@ function executarAtaqueBoss() {
 }
 
 function mostrarResultadoFinal() {
-  const bossResultado = state.testesSucesso >= 2 ? 'NÃO ENCONTRADO' : 'DERROTADO';
+  const bossResultado = state.testesSucesso >= 2 ? 'NÃO ENCONTRADO' : state.bossResultado || 'DERROTADO';
   const resultadoMensagem = state.testesSucesso >= 2
     ? 'Você conseguiu evitar o confronto final.'
-    : 'Você enfrentou e derrotou o boss.';
+    : state.playerHp > 0
+      ? 'Você enfrentou e derrotou o boss.'
+      : 'O boss venceu a jornada e a luta terminou em derrota.';
 
   state.etapa = 'resultado';
 
