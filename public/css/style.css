@@ -1,0 +1,89 @@
+:root {
+  --bg-void: #090b12;
+  --bg-panel: rgba(15, 23, 42, 0.75);
+  --blood: #7f1d1d;
+  --shadow: #1f1135;
+  --gold: #f5c96d;
+  --violet: #7c3aed;
+  --steel: #a7b4c5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #090b12 0%, #111827 100%);
+}
+
+.card-shadow {
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.45);
+}
+
+.path-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.path-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 45%);
+  pointer-events: none;
+}
+
+.path-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.5);
+}
+
+.path-card.impulso {
+  background: linear-gradient(135deg, rgba(17, 17, 17, 0.95), rgba(76, 5, 25, 0.85));
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.path-card.shadowheart {
+  background: linear-gradient(135deg, rgba(15, 11, 20, 0.96), rgba(62, 28, 77, 0.82));
+  border-color: rgba(168, 85, 247, 0.35);
+}
+
+.path-card.wyll {
+  background: linear-gradient(135deg, rgba(7, 10, 25, 0.96), rgba(17, 48, 90, 0.82));
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.path-card .accent-line {
+  height: 4px;
+  width: 100%;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+}
+
+.path-card.impulso .accent-line {
+  background: linear-gradient(90deg, #dc2626, #f97316, #fca5a5);
+}
+
+.path-card.shadowheart .accent-line {
+  background: linear-gradient(90deg, #a855f7, #c4b5fd, #e2e8f0);
+}
+
+.path-card.wyll .accent-line {
+  background: linear-gradient(90deg, #2563eb, #facc15, #f59e0b);
+}
+
+#battleLog::-webkit-scrollbar {
+  width: 8px;
+}
+
+#battleLog::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+button {
+  transition: all 0.2s ease;
+}

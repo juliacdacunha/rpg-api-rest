@@ -1,0 +1,82 @@
+### TESTES DE SUCESSO
+
+### 1) POST - criar personagem
+POST http://localhost:3000/api/personagens
+Content-Type: application/json
+
+{
+  "nome": "Gale",
+  "classe": "Mago",
+  "raca": "Humano",
+  "caminho": "Conhecimento",
+  "descricao": "Um estudioso de magia poderosa e profundamente curioso.",
+  "nivel": 5
+}
+
+### 2) GET - listagem
+GET http://localhost:3000/api/personagens
+
+### 3) GET - pesquisa
+GET http://localhost:3000/api/personagens?search=wyll
+
+### 4) PATCH - atualização parcial
+PATCH http://localhost:3000/api/personagens/1
+Content-Type: application/json
+
+{
+  "nivel": 8,
+  "descricao": "Uma presença intensa e quase impossível de dominar."
+}
+
+### 5) DELETE - remover personagem
+DELETE http://localhost:3000/api/personagens/999
+
+### TESTES DE ERRO
+
+### 6) POST com nome vazio
+POST http://localhost:3000/api/personagens
+Content-Type: application/json
+
+{
+  "nome": "   ",
+  "classe": "Mago",
+  "raca": "Humano",
+  "caminho": "Conhecimento",
+  "descricao": "Um estudioso poderoso.",
+  "nivel": 5
+}
+
+### 7) GET por ID inexistente
+GET http://localhost:3000/api/personagens/9999
+
+### 8) GET com texto no lugar do ID
+GET http://localhost:3000/api/personagens/abc
+
+### 9) PUT com campos faltando
+PUT http://localhost:3000/api/personagens/1
+Content-Type: application/json
+
+{
+  "nome": "Teste",
+  "classe": "Mago",
+  "raca": "Humano"
+}
+
+### 10) PATCH com body vazio
+PATCH http://localhost:3000/api/personagens/1
+Content-Type: application/json
+
+{}
+
+### 11) POST com nível inválido
+POST http://localhost:3000/api/personagens
+Content-Type: application/json
+
+{
+  "nome": "Lara",
+  "classe": "Bárbaro",
+  "raca": "Humano",
+  "caminho": "Fúria",
+  "descricao": "Uma guerreira que não recua diante do perigo.",
+  "nivel": 0
+}
