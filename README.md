@@ -1,21 +1,4 @@
 # Demake de Baldur's Gate 3
-
-## Objetivo
-
-Este projeto acadêmico combina uma API REST com SQLite, melhorando a compreensão de arquitetura web, persistência relacional, validação, sanitização e consumo de API com JavaScript puro.
-
-## Tecnologias
-
-- Node.js
-- Express
-- JavaScript
-- better-sqlite3
-- SQLite
-- HTML5
-- CSS3
-- Tailwind CSS
-- Fetch API
-
 ## Como instalar
 
 ```bash
